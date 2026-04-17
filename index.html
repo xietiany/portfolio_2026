@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tianyi Xie — Data Scientist & Quantitative Engineer</title>
+  <link rel="shortcut icon" type="x-icon" href="/src/webicon.png">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --surface: #ffffff;
+      --border: #e8e4dc;
+      --text: #2c2820;
+      --muted: #7a7060;
+      --faint: #a09880;
+      --accent: #c4956a;
+      --accent-light: #f5ede4;
+      --font-serif: 'Lora', serif;
+      --font-sans: 'DM Sans', sans-serif;
+      --font-mono: 'DM Mono', monospace;
+      --navbar-height: 60px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      /* offset anchor scroll so section isn't hidden under sticky nav */
+      scroll-padding-top: var(--navbar-height);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Navbar ── */
+    .navbar {
+      background-color: rgba(250, 248, 244, 0.93) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      height: var(--navbar-height);
+    }
+
+    .navbar-brand {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 400;
+      color: var(--text) !important;
+    }
+
+    .nav-link {
+      font-size: 13.5px;
+      color: var(--muted) !important;
+      border-radius: 6px;
+      padding: 5px 13px !important;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .nav-link:hover { color: var(--text) !important; background: var(--accent-light); }
+    .nav-link.active-section { color: var(--accent) !important; font-weight: 500; background: var(--accent-light); }
+
+    .btn-cv {
+      font-size: 13px;
+      padding: 7px 18px;
+      border-radius: 99px;
+      background-color: var(--text);
+      color: var(--bg) !important;
+      font-weight: 500;
+      border: none;
+      transition: background 0.15s;
+      text-decoration: none;
+    }
+
+    .btn-cv:hover { background-color: #4a3e30; color: var(--bg) !important; }
+
+    .navbar-toggler { border-color: var(--border); }
+    .navbar-toggler-icon { filter: invert(0.4); }
+
+    /* close mobile menu on nav-link click */
+    @media (max-width: 767px) {
+      .navbar-collapse.show .nav-link { padding: 10px 13px !important; }
+    }
+
+    /* ── Hero ── */
+    .hero-section {
+      padding: 5rem 0 4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      display: inline-block;
+      width: 20px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: clamp(30px, 5vw, 44px);
+      font-weight: 400;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title em { font-style: italic; color: var(--accent); }
+
+    .hero-bio {
+      font-size: 15px;
+      color: var(--muted);
+      line-height: 1.8;
+      margin-bottom: 2rem;
+    }
+
+    .btn-primary-custom {
+      font-size: 13.5px;
+      font-weight: 500;
+      padding: 10px 22px;
+      border-radius: 99px;
+      background-color: var(--text);
+      color: var(--bg);
+      text-decoration: none;
+      border: none;
+      transition: background 0.15s;
+      display: inline-block;
+    }
+
+    .btn-primary-custom:hover { background-color: #4a3e30; color: var(--bg); }
+
+    .btn-secondary-custom {
+      font-size: 13.5px;
+      padding: 10px 22px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-decoration: none;
+      background: transparent;
+      display: inline-block;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .btn-secondary-custom:hover { border-color: var(--faint); color: var(--text); }
+
+    .hero-photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 180px 120px;
+      gap: 8px;
+    }
+
+    .hero-photo-grid img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .hero-photo-main { grid-row: 1 / 3; }
+
+    /* ── Stats ── */
+    .stats-strip { border-bottom: 1px solid var(--border); }
+
+    .stat-item {
+      padding: 2rem 0;
+      text-align: center;
+      border-right: 1px solid var(--border);
+    }
+
+    .stat-item:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--faint);
+      font-family: var(--font-mono);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Sections ── */
+    .content-section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ── About ── */
+    .about-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.3;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .about-body { font-size: 14px; color: var(--muted); line-height: 1.8; }
+
+    .chip {
+      font-size: 12px;
+      font-family: var(--font-mono);
+      padding: 4px 11px;
+      border-radius: 99px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border: 1px solid #ecd9c8;
+      display: inline-block;
+      margin: 3px 3px 0 0;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+    }
+
+    .info-card-label {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--faint);
+      margin-bottom: 0.75rem;
+    }
+
+    .edu-degree { font-size: 13px; font-weight: 500; color: var(--text); margin: 0; }
+    .edu-school { font-size: 12px; color: var(--muted); margin-top: 1px; margin-bottom: 10px; }
+    .edu-school:last-child { margin-bottom: 0; }
+
+    .interest-pill {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 4px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      display: inline-block;
+      margin: 3px 3px 0 0;
+    }
+
+    /* ── Projects ── */
+    .proj-section-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    .view-all-link { font-size: 13px; color: var(--accent); text-decoration: none; }
+    .view-all-link:hover { text-decoration: underline; }
+
+    .proj-list { list-style: none; padding: 0; margin: 0; }
+
+    .proj-item {
+      display: grid;
+      grid-template-columns: 32px 1fr 20px;
+      gap: 18px;
+      align-items: start;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .proj-item:last-child { border-bottom: 1px solid var(--border); }
+
+    .proj-index { font-size: 12px; font-family: var(--font-mono); color: var(--faint); padding-top: 3px; }
+    .proj-title { font-size: 15px; font-weight: 500; margin-bottom: 5px; letter-spacing: -0.01em; }
+    .proj-desc { font-size: 13px; color: var(--muted); line-height: 1.65; margin-bottom: 9px; }
+
+    .proj-tag {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--accent-light);
+      color: var(--accent);
+      display: inline-block;
+    }
+
+    .proj-arrow { font-size: 15px; color: var(--faint); padding-top: 3px; transition: transform 0.15s, color 0.15s; }
+    .proj-item:hover .proj-arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+    /* ── Travel ── */
+    .travel-heading {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .travel-body { font-size: 14px; color: var(--muted); line-height: 1.75; }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 200px 180px;
+      gap: 8px;
+    }
+
+    .photo-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
+    .photo-main { grid-row: 1 / 3; }
+
+    /* ── Footer ── */
+    .site-footer { padding: 2.5rem 0; border-top: 1px solid var(--border); }
+
+    .footer-name { font-family: var(--font-serif); font-size: 16px; color: var(--text); display: block; margin-bottom: 4px; }
+    .footer-contact { font-size: 12px; color: var(--faint); font-family: var(--font-mono); }
+
+    .footer-social-link {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 16px;
+      transition: color 0.15s;
+    }
+
+    .footer-social-link:hover { color: var(--accent); }
+
+    /* ── Responsive ── */
+    @media (max-width: 767px) {
+      .hero-section { padding: 3rem 0 2.5rem; }
+      .hero-photo-grid { grid-template-rows: 140px 100px; margin-top: 2rem; }
+      .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat-item:last-child { border-bottom: none; }
+      .photo-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 150px 150px 150px;
+      }
+      .photo-main { grid-row: 1 / 2; grid-column: 1 / 3; }
+      .footer-social-link { margin-left: 0; margin-right: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-md sticky-top">
+  <div class="container" style="max-width:900px">
+    <a class="navbar-brand" href="#hero">Tianyi Xie</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+      aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="mainNav">
+      <ul class="navbar-nav align-items-md-center gap-md-1 py-2 py-md-0">
+        <li class="nav-item"><a class="nav-link" href="#hero" data-section="hero">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about" data-section="about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects" data-section="projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#travel" data-section="travel">Beyond work</a></li>
+        <li class="nav-item ms-md-2">
+          <a class="btn-cv" href="/src/Tianyi_2026.pdf" target="_blank">CV</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="container" style="max-width:900px">
+
+    <!-- Hero -->
+    <section id="hero" class="hero-section">
+      <div class="row align-items-center g-5">
+        <div class="col-12 col-md-7">
+          <p class="hero-kicker">Quantitative Engineer · Data Scientist</p>
+          <h1 class="hero-title">Data science &amp;<br><em>quantitative modeling</em></h1>
+          <p class="hero-bio">I build data-driven models and quantitative systems at Goldman Sachs — combining machine learning, statistics, and computational tools to solve complex problems in finance. CFA &amp; FRM charterholder. University of Michigan alumni.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="#about" class="btn-primary-custom">About me</a>
+            <a href="#projects" class="btn-secondary-custom">View projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <div class="row stats-strip g-0">
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num">Goldman Sachs</span>
+        <span class="stat-label">Since Oct 2024</span>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num">Citibank</span>
+        <span class="stat-label">2020 to 2024</span>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num">CFA</span>
+        <span class="stat-label">Charterholder 2024</span>
+      </div>
+      <div class="col-6 col-md-3 stat-item">
+        <span class="stat-num">FRM</span>
+        <span class="stat-label">Charterholder 2022</span>
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="content-section">
+      <p class="section-label">About</p>
+      <div class="row g-4 g-lg-5">
+        <div class="col-12 col-md-6">
+          <h2 class="about-heading">Data scientist &amp; lifelong learner</h2>
+          <p class="about-body mb-3">I'm a Quantitative Engineer at Goldman Sachs (Oct 2024 – present), applying machine learning, statistical modeling, and data engineering to build systems that power quantitative investment strategies.</p>
+          <p class="about-body mb-3">Previously at Citibank for four-plus years, I developed and maintained risk models — working across data pipelines, time series analysis, and scenario simulation at scale.</p>
+          <p class="about-body mb-3">I hold an MS in Data Science from the University of Michigan, where I focused on deep learning, computational data science, and parallel computing. My BS in Quantitative Finance gave me a strong foundation in mathematics and statistics. I've always been drawn to using computation to extract signal from complex systems.</p>
+          <div class="mt-3">
+            <span class="chip">Python</span>
+            <span class="chip">Machine learning</span>
+            <span class="chip">Deep learning</span>
+            <span class="chip">Statistical modeling</span>
+            <span class="chip">Data engineering</span>
+            <span class="chip">Time series</span>
+            <span class="chip">Parallel computing</span>
+          </div>
+        </div>
+        <div class="col-12 col-md-6 d-flex flex-column gap-3">
+          <div class="info-card">
+            <p class="info-card-label">Education</p>
+            <p class="edu-degree">MS in Data Science</p>
+            <p class="edu-school">University of Michigan · 2018–2019</p>
+            <p class="edu-degree">BS in Quantitative Finance</p>
+            <p class="edu-school">University of Michigan · 2016–2018</p>
+          </div>
+          <div class="info-card">
+            <p class="info-card-label">Interests</p>
+            <span class="interest-pill">History</span>
+            <span class="interest-pill">Economy</span>
+            <span class="interest-pill">Swimming</span>
+            <span class="interest-pill">Snowboarding</span>
+            <span class="interest-pill">Guitar</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="content-section">
+      <p class="section-label">Projects</p>
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <h2 class="proj-section-heading mb-0">Selected work</h2>
+        <a href="/html/projects.html" class="view-all-link">View all →</a>
+      </div>
+      <ul class="proj-list">
+        <li>
+          <a class="proj-item" href="/src/YOUR_PDF_1.pdf" target="_blank"> <!-- TODO: replace YOUR_PDF_1.pdf -->
+            <span class="proj-index">01</span>
+            <div>
+              <p class="proj-title mb-1">Stock fundamental analysis</p>
+              <p class="proj-desc mb-2">Research framework evaluating equities via earnings, valuation ratios, and balance sheet health to surface long-term opportunities.</p>
+              <span class="proj-tag">Fundamental research</span>
+            </div>
+            <span class="proj-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="proj-item" href="/src/598_Final_Report.pdf" target="_blank"> <!-- TODO: replace YOUR_PDF_2.pdf -->
+            <span class="proj-index">02</span>
+            <div>
+              <p class="proj-title mb-1">Smart Meeting Record System </p>
+              <p class="proj-desc mb-2">Automated pipeline combining quantitative signals and ML models for data-driven stock research and trading insights.</p>
+              <span class="proj-tag">Quantitative research</span>
+            </div>
+            <span class="proj-arrow">↗</span>
+          </a>
+        </li>
+        <li>
+          <a class="proj-item" href="/src/EECS_587_final_report.pdf" target="_blank"> <!-- TODO: replace YOUR_PDF_3.pdf -->
+            <span class="proj-index">03</span>
+            <div>
+              <p class="proj-title mb-1">Parallel Computing Recommendation System</p>
+              <p class="proj-desc mb-2">NLP classifier using transformer-based embeddings to identify and flag hateful language in user-generated content.</p>
+              <span class="proj-tag">Machine learning</span>
+            </div>
+            <span class="proj-arrow">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Travel -->
+    <section id="travel" class="content-section">
+      <p class="section-label">Beyond work</p>
+      <div class="row mb-4">
+        <div class="col-12 col-md-7">
+          <h2 class="travel-heading">A life of exploration</h2>
+          <p class="travel-body">When I'm not modeling risk, I'm exploring — from the canyons of Zion and beaches of the Bahamas to the streets of Chongqing. Travel keeps perspective sharp.</p>
+        </div>
+      </div>
+      <div class="photo-grid">
+        <img class="photo-main" src="/src/bahama.jpg" alt="Bahamas">
+        <img src="/src/lisbon.jpg" alt="Lisbon">
+        <img src="/src/zion.jpg" alt="Zion">
+        <img src="/src/cuba.jpg" alt="Cuba">
+        <img src="/src/spain.jpg" alt="Spain">
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer class="site-footer">
+  <div class="container d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-3" style="max-width:900px">
+    <div>
+      <span class="footer-name">Tianyi Xie</span>
+      <span class="footer-contact">xietiany@umich.edu &nbsp;·&nbsp; 1-517-763-1929</span>
+    </div>
+    <div class="d-flex flex-wrap">
+      <a class="footer-social-link" href="https://www.linkedin.com/in/tianyi-xie-cfa-frm-8b794b12a/" target="_blank">
+        <i class="fa-brands fa-linkedin" style="font-size:15px"></i> LinkedIn
+      </a>
+      <a class="footer-social-link" href="https://github.com/xietiany" target="_blank">
+        <i class="fa-brands fa-github" style="font-size:15px"></i> GitHub
+      </a>
+      <a class="footer-social-link" href="https://www.instagram.com/xietiany414/" target="_blank">
+        <i class="fa-brands fa-instagram" style="font-size:15px"></i> Instagram
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+
+<script>
+  // Close mobile menu when a nav link is clicked
+  document.querySelectorAll('#mainNav .nav-link').forEach(link => {
+    link.addEventListener('click', () => {
+      const collapse = document.getElementById('mainNav');
+      const bsCollapse = bootstrap.Collapse.getInstance(collapse);
+      if (bsCollapse) bsCollapse.hide();
+    });
+  });
+
+  // Highlight active nav link based on scroll position
+  const sections = ['hero', 'about', 'projects', 'travel'];
+  const navLinks = document.querySelectorAll('.nav-link[data-section]');
+
+  function updateActiveLink() {
+    let current = 'hero';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 80) current = id;
+    });
+    navLinks.forEach(link => {
+      link.classList.toggle('active-section', link.dataset.section === current);
+    });
+  }
+
+  window.addEventListener('scroll', updateActiveLink, { passive: true });
+  updateActiveLink();
+</script>
+
+</body>
+</html>
