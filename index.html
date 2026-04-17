@@ -47,7 +47,7 @@
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      height: var(--navbar-height);
+      min-height: var(--navbar-height);
     }
 
     .navbar-brand {
@@ -344,8 +344,10 @@
       gap: 8px;
     }
 
-    .photo-grid img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; display: block; }
-    .photo-main { grid-row: 1 / 3; }
+    .photo-wrap { overflow: hidden; border-radius: 8px; }
+    .photo-wrap.photo-main { grid-row: 1 / 3; }
+    .photo-grid img { width: 100%; height: 100%; object-fit: cover; display: block; transform: translateY(101%); transition: transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+    .photo-grid img.loaded { transform: translateY(0); }
 
     /* ── Footer ── */
     .site-footer { padding: 2.5rem 0; border-top: 1px solid var(--border); }
@@ -376,7 +378,7 @@
         grid-template-columns: 1fr 1fr;
         grid-template-rows: 150px 150px 150px;
       }
-      .photo-main { grid-row: 1 / 2; grid-column: 1 / 3; }
+      .photo-wrap.photo-main { grid-row: 1 / 2; grid-column: 1 / 3; }
       .footer-social-link { margin-left: 0; margin-right: 14px; }
     }
   </style>
@@ -491,7 +493,7 @@
       </div>
       <ul class="proj-list">
         <li>
-          <a class="proj-item" href="/src/YOUR_PDF_1.pdf" target="_blank"> <!-- TODO: replace YOUR_PDF_1.pdf -->
+          <a class="proj-item" href="http://www.equant.one/" target="_blank"> <!-- TODO: replace YOUR_PDF_1.pdf -->
             <span class="proj-index">01</span>
             <div>
               <p class="proj-title mb-1">Stock fundamental analysis</p>
@@ -505,9 +507,9 @@
           <a class="proj-item" href="/src/598_Final_Report.pdf" target="_blank"> <!-- TODO: replace YOUR_PDF_2.pdf -->
             <span class="proj-index">02</span>
             <div>
-              <p class="proj-title mb-1">Smart Meeting Record System </p>
-              <p class="proj-desc mb-2">Automated pipeline combining quantitative signals and ML models for data-driven stock research and trading insights.</p>
-              <span class="proj-tag">Quantitative research</span>
+              <p class="proj-title mb-1">Smart Meeting Record System</p>
+              <p class="proj-desc mb-2">Deep learning pipeline for automatic speaker recognition and voice diarization — identifying who said what across multi-speaker meeting recordings.</p>
+              <span class="proj-tag">Deep learning</span>
             </div>
             <span class="proj-arrow">↗</span>
           </a>
@@ -517,8 +519,8 @@
             <span class="proj-index">03</span>
             <div>
               <p class="proj-title mb-1">Parallel Computing Recommendation System</p>
-              <p class="proj-desc mb-2">NLP classifier using transformer-based embeddings to identify and flag hateful language in user-generated content.</p>
-              <span class="proj-tag">Machine learning</span>
+              <p class="proj-desc mb-2">CUDA-accelerated user-based collaborative filtering system, leveraging GPU parallelism to significantly speed up similarity computation and recommendation generation at scale.</p>
+              <span class="proj-tag">Parallel computing</span>
             </div>
             <span class="proj-arrow">↗</span>
           </a>
@@ -536,11 +538,11 @@
         </div>
       </div>
       <div class="photo-grid">
-        <img class="photo-main" src="/src/bahama.jpg" alt="Bahamas">
-        <img src="/src/lisbon.jpg" alt="Lisbon">
-        <img src="/src/zion.jpg" alt="Zion">
-        <img src="/src/cuba.jpg" alt="Cuba">
-        <img src="/src/spain.jpg" alt="Spain">
+        <div class="photo-wrap photo-main"><img src="/src/bahama.jpg" alt="Bahamas"></div>
+        <div class="photo-wrap"><img src="/src/lisbon.jpg" alt="Lisbon"></div>
+        <div class="photo-wrap"><img src="/src/zion.jpg" alt="Zion"></div>
+        <div class="photo-wrap"><img src="/src/memory.jpg" alt="Memory"></div>
+        <div class="photo-wrap"><img src="/src/spain.jpg" alt="Spain"></div>
       </div>
     </section>
 
@@ -598,6 +600,20 @@
 
   window.addEventListener('scroll', updateActiveLink, { passive: true });
   updateActiveLink();
+
+  // Slide-in photos when scrolled into view
+  const photoGrid = document.querySelector('.photo-grid');
+  if (photoGrid) {
+    const io = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        photoGrid.querySelectorAll('img').forEach((img, i) => {
+          setTimeout(() => img.classList.add('loaded'), i * 120);
+        });
+        io.disconnect();
+      }
+    }, { threshold: 0.15 });
+    io.observe(photoGrid);
+  }
 </script>
 
 </body>
